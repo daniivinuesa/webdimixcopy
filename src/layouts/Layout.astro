@@ -1,26 +1,19 @@
 ---
 import '../styles/global.css';
 
+// Fuentes: Fontsource ya maneja "font-display: swap" automáticamente para evitar bloqueo
 import '@fontsource/inter';
 import '@fontsource/poppins';
-import { site } from '../data/site';
+
+// ELIMINADO: import '@tabler/icons-webfont/dist/tabler-icons.min.css'; 
+// (Ya no necesitamos cargar ese CSS gigante)
 
 interface Props {
   title: string;
-  description?: string;
-  canonicalPath?: string;
-  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  description?: string; // Añadimos prop de descripción para SEO
 }
 
-const {
-  title,
-  description = 'Instalación de puntos de recarga para coche eléctrico en Madrid. Electricistas para vivienda, garaje comunitario y el resto de servicios eléctricos.',
-  canonicalPath = Astro.url.pathname,
-  jsonLd,
-} = Astro.props;
-
-const canonical = new URL(canonicalPath, site.url).href;
-const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const { title, description = "Expertos en instalaciones eléctricas en Madrid. Servicio 24h, rápido y seguro." } = Astro.props;
 ---
 
 <!doctype html>
@@ -31,20 +24,12 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-
+    
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={site.locale} />
-    <meta property="og:site_name" content={site.name} />
 
     <title>{title}</title>
-
-    {jsonLdItems.map((item) => (
-      <script type="application/ld+json" set:html={JSON.stringify(item)} />
-    ))}
   </head>
   <body class="bg-dark-bg text-gray-100 antialiased selection:bg-accent selection:text-white overflow-x-hidden">
     <slot />

@@ -4,7 +4,6 @@ import icon from 'astro-icon'; // <--- 1. Importamos la integración
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://www.dimixsoluciones.com',
   // 2. Añadimos la integración aquí
   integrations: [icon()],
 

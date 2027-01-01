@@ -95,7 +95,7 @@ const servicesByCategory = categorias.map(cat => ({
               {cat.items.length > 0 ? (
                 cat.items.map((service, j) => (
                   <a
-                    href={service.href ?? `/servicios/${service.slug}`}
+                    href={`/servicios/${service.slug}`}
                     class="svc-card"
                     style={`--i: ${j}`}
                   >

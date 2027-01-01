@@ -7,51 +7,11 @@ import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
 import { cargadores } from '../data/cargadores';
 import { galeriaRecarga } from '../data/galeria-recarga';
-import { site } from '../data/site';
 import heroFoto from '../assets/galeria-recarga/01-wallbox-garaje-comunitario.webp';
 
-const title = 'Instalación cargador coche eléctrico Madrid | Puntos de recarga | Dimix Soluciones';
+const title = 'Instalación de puntos de recarga en Madrid | Dimix Soluciones';
 const description =
-  'Instalación de puntos de recarga para coche eléctrico en Madrid. Cargadores Ohme Home Pro, V2C Trydan y Autel para vivienda unifamiliar y garaje comunitario. Pide presupuesto.';
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: 'Instalación de puntos de recarga para coche eléctrico en Madrid',
-    serviceType: 'Instalación de cargador de coche eléctrico',
-    description,
-    provider: {
-      '@type': 'Electrician',
-      name: site.name,
-      url: site.url,
-      email: site.email,
-      telephone: site.phoneTel,
-      areaServed: site.area,
-    },
-    areaServed: {
-      '@type': 'AdministrativeArea',
-      name: 'Comunidad de Madrid',
-    },
-    url: `${site.url}/puntos-de-recarga`,
-    brand: ['Ohme', 'V2C', 'Autel'],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: 'Cargadores para coche eléctrico instalados en Madrid',
-    itemListElement: cargadores.map((cargador, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      item: {
-        '@type': 'Product',
-        name: cargador.nombre,
-        brand: cargador.marca,
-        description: cargador.descripcion,
-      },
-    })),
-  },
-];
+  'Instalamos puntos de recarga para coche eléctrico en Madrid, en vivienda unifamiliar y en garaje comunitario.';
 
 const incluye = [
   'Revisión de la instalación existente y del origen de suministro.',
@@ -70,7 +30,7 @@ const proceso = [
 ];
 ---
 
-<Layout title={title} description={description} canonicalPath="/puntos-de-recarga" jsonLd={jsonLd}>
+<Layout title={title} description={description}>
   <Header />
 
   <main>
@@ -240,13 +200,13 @@ const proceso = [
           Ohme, V2C Trydan<br />y Autel
         </h2>
         <p class="text-gray-400 text-lg max-w-3xl mb-12 leading-relaxed">
-          Instalamos estos cargadores domésticos. Precio y foto de cada equipo se publicarán cuando estén confirmados.
+          Instalamos estos cargadores domésticos. El precio de cada equipo se publicará cuando esté confirmado.
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {cargadores.map((cargador) => (
             <article class="bg-dark-card border border-gray-700 rounded-[2rem] overflow-hidden flex flex-col">
-              <div class="relative aspect-square bg-dark-bg">
+              <div class="relative aspect-square bg-[#F3F4F6]">
                 <Image
                   src={cargador.imagen}
                   alt={cargador.imagenAlt}
@@ -255,13 +215,8 @@ const proceso = [
                   loading="lazy"
                   widths={[320, 480, 800]}
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  class="w-full h-full object-cover"
+                  class="w-full h-full object-contain"
                 />
-                {cargador.fotoPendiente && (
-                  <span class="absolute top-4 left-4 bg-accent text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                    Foto pendiente
-                  </span>
-                )}
               </div>
               <div class="p-6 flex flex-col flex-1">
                 <p class="text-accent text-xs font-bold uppercase tracking-[0.2em] mb-2">{cargador.marca}</p>
