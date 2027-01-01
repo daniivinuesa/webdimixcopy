@@ -93,6 +93,7 @@ import { Icon } from 'astro-icon/components'; // <--- IMPORTANTE
                 <div class="relative">
                   <select name="service" id="service" class="w-full bg-dark-bg border border-gray-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors appearance-none cursor-pointer">
                     <option value="" disabled selected>Selecciona una opción</option>
+                    <option value="Puntos de recarga" class="bg-dark-bg">Puntos de recarga / Cargador coche eléctrico</option>
                     <option value="Urgencia 24h" class="bg-dark-bg">Instalaciones Eléctricas</option>
                     <option value="Reparacion" class="bg-dark-bg">Reformas Eléctricas</option>
                     <option value="Instalacion Nueva" class="bg-dark-bg">Instalaciones de Climatización</option>
@@ -155,6 +156,13 @@ import { Icon } from 'astro-icon/components'; // <--- IMPORTANTE
   
   // ¡PON TU ID DE FORMSPREE AQUÍ! 👇
   const FORMSPREE_ID = "TU_ID_DE_FORMSPREE"; 
+
+  const params = new URLSearchParams(window.location.search);
+  const servicio = params.get('servicio');
+  const serviceSelect = document.getElementById('service') as HTMLSelectElement | null;
+  if (servicio === 'puntos-de-recarga' && serviceSelect) {
+    serviceSelect.value = 'Puntos de recarga';
+  }
 
   if (form) {
     form.addEventListener('submit', async function(e) {

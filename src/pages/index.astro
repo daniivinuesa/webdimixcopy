@@ -9,10 +9,32 @@ import ServiceArea from '../components/ServiceArea.astro';
 import FAQ from '../components/FAQ.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
-const title = "Página en construcción | NicoCodes Electricidad";
+import { site } from '../data/site';
+
+const title = 'Instalación de puntos de recarga en Madrid | Dimix Soluciones';
+const description =
+  'Instalación de cargador para coche eléctrico en Madrid. Puntos de recarga Ohme, V2C Trydan y Autel para vivienda y garaje comunitario. También electricidad, reformas, cuadros, clima, fotovoltaica y CCTV.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Electrician',
+  name: site.name,
+  url: site.url,
+  email: site.email,
+  telephone: site.phoneTel,
+  areaServed: site.area,
+  description,
+  knowsAbout: [
+    'Instalación de puntos de recarga',
+    'Cargador coche eléctrico Madrid',
+    'Ohme Home Pro',
+    'V2C Trydan',
+    'Autel',
+  ],
+};
 ---
 
-<Layout title={title}>
+<Layout title={title} description={description} canonicalPath="/" jsonLd={jsonLd}>
 <Header />
 <main>
         <Hero />

@@ -1,0 +1,326 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Contact from '../components/Contact.astro';
+import { cargadores } from '../data/cargadores';
+import { galeriaRecarga } from '../data/galeria-recarga';
+import { site } from '../data/site';
+import heroFoto from '../assets/galeria-recarga/01-wallbox-garaje-comunitario.webp';
+
+const title = 'Instalación cargador coche eléctrico Madrid | Puntos de recarga | Dimix Soluciones';
+const description =
+  'Instalación de puntos de recarga para coche eléctrico en Madrid. Cargadores Ohme Home Pro, V2C Trydan y Autel para vivienda unifamiliar y garaje comunitario. Pide presupuesto.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Instalación de puntos de recarga para coche eléctrico en Madrid',
+    serviceType: 'Instalación de cargador de coche eléctrico',
+    description,
+    provider: {
+      '@type': 'Electrician',
+      name: site.name,
+      url: site.url,
+      email: site.email,
+      telephone: site.phoneTel,
+      areaServed: site.area,
+    },
+    areaServed: {
+      '@type': 'AdministrativeArea',
+      name: 'Comunidad de Madrid',
+    },
+    url: `${site.url}/puntos-de-recarga`,
+    brand: ['Ohme', 'V2C', 'Autel'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Cargadores para coche eléctrico instalados en Madrid',
+    itemListElement: cargadores.map((cargador, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Product',
+        name: cargador.nombre,
+        brand: cargador.marca,
+        description: cargador.descripcion,
+      },
+    })),
+  },
+];
+
+const incluye = [
+  'Revisión de la instalación existente y del origen de suministro.',
+  'Punto de recarga y protecciones adecuadas al circuito.',
+  'Cableado y canalización hasta la plaza o el punto de carga.',
+  'Adecuación del cuadro o de las protecciones cuando haga falta.',
+  'Pruebas de funcionamiento y explicación de uso.',
+  'Documentación de la instalación eléctrica realizada.',
+];
+
+const proceso = [
+  { step: '01', title: 'Consulta', desc: 'Nos cuentas si es vivienda unifamiliar o garaje comunitario y te preparamos el presupuesto.' },
+  { step: '02', title: 'Visita', desc: 'Revisamos el cuadro, el recorrido del cable y el punto donde irá el cargador.' },
+  { step: '03', title: 'Instalación', desc: 'Montamos protecciones, canalización y el punto de recarga con el menor impacto posible.' },
+  { step: '04', title: 'Puesta en marcha', desc: 'Comprobamos la carga, te explicamos el uso y dejamos la instalación documentada.' },
+];
+---
+
+<Layout title={title} description={description} canonicalPath="/puntos-de-recarga" jsonLd={jsonLd}>
+  <Header />
+
+  <main>
+    <section class="relative pt-32 pb-16 lg:pt-44 lg:pb-24 overflow-hidden bg-dark-bg">
+      <div class="container mx-auto max-w-7xl px-8 lg:px-20 relative z-10">
+        <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+          <div class="w-full lg:w-1/2 space-y-8">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-0.5 bg-accent"></span>
+              <span class="text-accent font-bold tracking-[0.2em] uppercase text-sm">Puntos de recarga en Madrid</span>
+            </div>
+
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white leading-[1.1] uppercase">
+              Instalación de<br />
+              puntos de recarga<br />
+              <span class="text-accent">en Madrid</span>
+            </h1>
+
+            <p class="text-gray-400 text-lg max-w-xl font-sans leading-relaxed border-l-2 border-gray-700 pl-6">
+              Instalamos cargadores para coche eléctrico en vivienda unifamiliar y en garaje comunitario.
+              Trabajamos con Ohme Home Pro, V2C Trydan y Autel, y te preparamos un presupuesto cerrado.
+            </p>
+
+            <div class="flex flex-wrap gap-4 pt-2">
+              <a
+                href="/contact?servicio=puntos-de-recarga"
+                class="bg-accent hover:bg-accent-hover text-primary px-8 py-4 rounded-full font-bold transition-all flex items-center gap-3 shadow-[0_0_20px_rgba(229,114,0,0.3)]"
+              >
+                Pedir presupuesto
+                <Icon name="tabler:arrow-right" class="text-xl" />
+              </a>
+              <a
+                href="#cargadores"
+                class="group px-8 py-4 rounded-full font-bold text-white border border-gray-600 hover:border-white transition-all flex items-center gap-2"
+              >
+                Ver cargadores
+                <Icon name="tabler:charging-pile" class="text-xl" />
+              </a>
+            </div>
+          </div>
+
+          <div class="w-full lg:w-1/2">
+            <div class="relative rounded-[2.5rem] overflow-hidden border-4 border-gray-800 shadow-2xl h-[420px] lg:h-[560px]">
+              <Image
+                src={heroFoto}
+                alt="Punto de recarga instalado en un garaje comunitario, con cuadro de protecciones y manguera conectada a un vehículo"
+                width={900}
+                height={1200}
+                loading="eager"
+                fetchpriority="high"
+                widths={[400, 600, 900, 1200]}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
+              <p class="absolute bottom-6 left-6 right-6 text-white text-sm font-bold uppercase tracking-wider">
+                Instalación real en garaje comunitario
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-white text-dark-bg">
+      <div class="container mx-auto max-w-7xl px-8 lg:px-20">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-0.5 bg-accent"></span>
+          <span class="text-accent font-bold tracking-[0.2em] uppercase text-sm">Dónde instalamos</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-display font-bold uppercase leading-tight mb-12">
+          Vivienda unifamiliar<br />y garaje comunitario
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <article class="rounded-[2rem] border border-gray-200 bg-gray-50 p-8 lg:p-10">
+            <div class="w-14 h-14 bg-dark-bg text-white rounded-xl flex items-center justify-center mb-6">
+              <Icon name="tabler:home" class="text-3xl" />
+            </div>
+            <h3 class="text-2xl font-display font-bold mb-4">Vivienda unifamiliar</h3>
+            <p class="text-gray-600 leading-relaxed mb-6">
+              En un chalet o casa unifamiliar instalamos el punto de recarga en el garaje, el porche o la fachada,
+              según el recorrido más seguro y práctico. Revisamos la potencia disponible, el cuadro y el circuito
+              dedicado para que puedas cargar el coche en casa.
+            </p>
+            <ul class="space-y-3 text-gray-700">
+              <li class="flex items-start gap-3"><Icon name="tabler:check" class="text-accent mt-1" /> Cargador en garaje, fachada o zona de aparcamiento propia.</li>
+              <li class="flex items-start gap-3"><Icon name="tabler:check" class="text-accent mt-1" /> Circuito y protecciones adaptados a la instalación existente.</li>
+              <li class="flex items-start gap-3"><Icon name="tabler:check" class="text-accent mt-1" /> Recorrido de cable ordenado y protegido.</li>
+            </ul>
+          </article>
+
+          <article class="rounded-[2rem] border border-gray-200 bg-gray-50 p-8 lg:p-10">
+            <div class="w-14 h-14 bg-dark-bg text-white rounded-xl flex items-center justify-center mb-6">
+              <Icon name="tabler:building-community" class="text-3xl" />
+            </div>
+            <h3 class="text-2xl font-display font-bold mb-4">Garaje comunitario</h3>
+            <p class="text-gray-600 leading-relaxed mb-6">
+              En un garaje comunitario instalamos el punto de recarga en tu plaza y tendemos la línea desde el
+              origen de suministro que corresponda, con canalización y protecciones. Estudiamos el cuarto de
+              contadores, el trazado y las condiciones de la plaza antes de presupuestar.
+            </p>
+            <ul class="space-y-3 text-gray-700">
+              <li class="flex items-start gap-3"><Icon name="tabler:check" class="text-accent mt-1" /> Punto de recarga en la plaza de garaje.</li>
+              <li class="flex items-start gap-3"><Icon name="tabler:check" class="text-accent mt-1" /> Línea desde contador o centralización, según el caso.</li>
+              <li class="flex items-start gap-3"><Icon name="tabler:check" class="text-accent mt-1" /> Canalización por zonas comunes con acabado limpio.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-dark-bg text-white">
+      <div class="container mx-auto max-w-7xl px-8 lg:px-20">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-0.5 bg-accent"></span>
+          <span class="text-accent font-bold tracking-[0.2em] uppercase text-sm">Qué incluye</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-display font-bold uppercase leading-tight mb-6">
+          La instalación,<br />en términos generales
+        </h2>
+        <p class="text-gray-400 text-lg max-w-3xl mb-12 leading-relaxed">
+          Cada vivienda o plaza es distinta. El presupuesto detalla el alcance real; estos son los trabajos
+          que contemplamos de forma habitual en una instalación de punto de recarga.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {incluye.map((item) => (
+            <div class="flex items-start gap-4 bg-dark-card border border-gray-700 rounded-2xl p-5">
+              <div class="w-8 h-8 rounded-full bg-accent/20 text-accent flex items-center justify-center flex-shrink-0 mt-0.5">
+                <Icon name="tabler:check" />
+              </div>
+              <p class="text-gray-200 leading-relaxed">{item}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-white text-dark-bg">
+      <div class="container mx-auto max-w-7xl px-8 lg:px-20">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-0.5 bg-accent"></span>
+          <span class="text-accent font-bold tracking-[0.2em] uppercase text-sm">Cómo trabajamos</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-display font-bold uppercase leading-tight mb-12">
+          El proceso,<br />paso a paso
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {proceso.map((paso) => (
+            <article class="rounded-2xl border border-gray-200 p-6 bg-gray-50">
+              <span class="text-accent font-display font-bold text-2xl">{paso.step}</span>
+              <h3 class="text-xl font-display font-bold mt-3 mb-2">{paso.title}</h3>
+              <p class="text-gray-600 leading-relaxed text-sm">{paso.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="cargadores" class="py-20 bg-dark-bg text-white">
+      <div class="container mx-auto max-w-7xl px-8 lg:px-20">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-0.5 bg-accent"></span>
+          <span class="text-accent font-bold tracking-[0.2em] uppercase text-sm">Equipos</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-display font-bold uppercase leading-tight mb-4">
+          Ohme, V2C Trydan<br />y Autel
+        </h2>
+        <p class="text-gray-400 text-lg max-w-3xl mb-12 leading-relaxed">
+          Instalamos estos cargadores domésticos. Precio y foto de cada equipo se publicarán cuando estén confirmados.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {cargadores.map((cargador) => (
+            <article class="bg-dark-card border border-gray-700 rounded-[2rem] overflow-hidden flex flex-col">
+              <div class="relative aspect-square bg-dark-bg">
+                <Image
+                  src={cargador.imagen}
+                  alt={cargador.imagenAlt}
+                  width={800}
+                  height={800}
+                  loading="lazy"
+                  widths={[320, 480, 800]}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  class="w-full h-full object-cover"
+                />
+                {cargador.fotoPendiente && (
+                  <span class="absolute top-4 left-4 bg-accent text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                    Foto pendiente
+                  </span>
+                )}
+              </div>
+              <div class="p-6 flex flex-col flex-1">
+                <p class="text-accent text-xs font-bold uppercase tracking-[0.2em] mb-2">{cargador.marca}</p>
+                <h3 class="text-2xl font-display font-bold mb-3">{cargador.nombre}</h3>
+                <p class="text-gray-400 leading-relaxed text-sm flex-1">{cargador.descripcion}</p>
+                <p class={`mt-6 text-lg font-display font-bold ${cargador.precioPendiente ? 'text-accent' : 'text-white'}`}>
+                  {cargador.precio}
+                </p>
+                <a
+                  href="/contact?servicio=puntos-de-recarga"
+                  class="mt-4 inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white font-bold py-3 rounded-xl transition-colors"
+                >
+                  Pedir presupuesto
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="py-20 bg-white text-dark-bg">
+      <div class="container mx-auto max-w-7xl px-8 lg:px-20">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-0.5 bg-accent"></span>
+          <span class="text-accent font-bold tracking-[0.2em] uppercase text-sm">Trabajos reales</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-display font-bold uppercase leading-tight mb-4">
+          Galería de<br />instalaciones
+        </h2>
+        <p class="text-gray-600 text-lg max-w-3xl mb-12 leading-relaxed">
+          Fotos reales de instalaciones de Dimix: punto de recarga en garaje comunitario, cuadros,
+          centralizaciones, protecciones y canalizaciones.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {galeriaRecarga.map((foto, index) => (
+            <figure class={`relative overflow-hidden rounded-2xl bg-gray-100 ${foto.destacada ? 'md:col-span-2 lg:col-span-2 lg:row-span-2 min-h-[320px] lg:min-h-[520px]' : 'min-h-[240px]'}`}>
+              <Image
+                src={foto.src}
+                alt={foto.alt}
+                width={foto.destacada ? 1200 : 800}
+                height={foto.destacada ? 900 : 800}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                widths={foto.destacada ? [600, 900, 1200] : [400, 600, 800]}
+                sizes={foto.destacada ? '(max-width: 768px) 100vw, 66vw' : '(max-width: 768px) 100vw, 33vw'}
+                class="w-full h-full object-cover absolute inset-0"
+              />
+              <figcaption class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent text-white p-4 text-sm font-bold">
+                {foto.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Contact />
+  </main>
+
+  <Footer />
+</Layout>

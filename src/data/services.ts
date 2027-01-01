@@ -1,5 +1,28 @@
 export const services = [
   {
+    slug: 'renovables/puntos-de-recarga',
+    dedicatedPage: true,
+    href: '/puntos-de-recarga',
+    title: 'Puntos de recarga',
+    subtitle: 'Cargador coche eléctrico',
+    icon: 'tabler:charging-pile',
+    image: '/img/punto-recarga-garaje.webp',
+    description: 'Instalamos puntos de recarga para coche eléctrico en Madrid, tanto en vivienda unifamiliar como en garaje comunitario. Trabajamos con Ohme Home Pro, V2C Trydan y Autel.',
+    features: ['Vivienda unifamiliar', 'Garaje comunitario', 'Ohme, V2C Trydan y Autel', 'Presupuesto a medida'],
+    commonProblems: [
+      { title: 'Carga en casa', desc: 'Quieres cargar el coche en tu vivienda.' },
+      { title: 'Plaza de garaje', desc: 'Necesitas un punto de recarga en el garaje comunitario.' },
+      { title: 'Cuadro', desc: 'Hay que revisar protecciones y recorrido del cable.' },
+      { title: 'Presupuesto', desc: 'Buscas un precio cerrado antes de instalar.' }
+    ],
+    process: [
+      { step: '01', title: 'Consulta', desc: 'Nos cuentas el tipo de vivienda o plaza.' },
+      { step: '02', title: 'Visita', desc: 'Revisamos cuadro, trazado y punto de carga.' },
+      { step: '03', title: 'Instalación', desc: 'Montamos protecciones, cable y cargador.' },
+      { step: '04', title: 'Puesta en marcha', desc: 'Probamos la carga y documentamos el trabajo.' }
+    ]
+  },
+  {
     slug: 'instalaciones/electricas',
     title: 'Instalaciones Eléctricas',
     subtitle: 'Reformas y Obra Nueva',
